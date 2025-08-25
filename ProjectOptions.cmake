@@ -7,7 +7,7 @@ include(CheckCXXCompilerFlag)
 include(CheckCXXSourceCompiles)
 
 
-macro(myproject_supports_sanitizers)
+macro(MyTinySTL_supports_sanitizers)
   if((CMAKE_CXX_COMPILER_ID MATCHES ".*Clang.*" OR CMAKE_CXX_COMPILER_ID MATCHES ".*GNU.*") AND NOT WIN32)
 
     message(STATUS "Sanity checking UndefinedBehaviorSanitizer, it should be supported on this platform")
@@ -54,183 +54,183 @@ macro(myproject_supports_sanitizers)
   endif()
 endmacro()
 
-macro(myproject_setup_options)
-  option(myproject_ENABLE_HARDENING "Enable hardening" ON)
-  option(myproject_ENABLE_COVERAGE "Enable coverage reporting" OFF)
+macro(MyTinySTL_setup_options)
+  option(MyTinySTL_ENABLE_HARDENING "Enable hardening" ON)
+  option(MyTinySTL_ENABLE_COVERAGE "Enable coverage reporting" OFF)
   cmake_dependent_option(
-    myproject_ENABLE_GLOBAL_HARDENING
+    MyTinySTL_ENABLE_GLOBAL_HARDENING
     "Attempt to push hardening options to built dependencies"
     ON
-    myproject_ENABLE_HARDENING
+    MyTinySTL_ENABLE_HARDENING
     OFF)
 
-  myproject_supports_sanitizers()
+  MyTinySTL_supports_sanitizers()
 
-  if(NOT PROJECT_IS_TOP_LEVEL OR myproject_PACKAGING_MAINTAINER_MODE)
-    option(myproject_ENABLE_IPO "Enable IPO/LTO" OFF)
-    option(myproject_WARNINGS_AS_ERRORS "Treat Warnings As Errors" OFF)
-    option(myproject_ENABLE_USER_LINKER "Enable user-selected linker" OFF)
-    option(myproject_ENABLE_SANITIZER_ADDRESS "Enable address sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
-    option(myproject_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
-    option(myproject_ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
-    option(myproject_ENABLE_CPPCHECK "Enable cpp-check analysis" OFF)
-    option(myproject_ENABLE_PCH "Enable precompiled headers" OFF)
-    option(myproject_ENABLE_CACHE "Enable ccache" OFF)
+  if(NOT PROJECT_IS_TOP_LEVEL OR MyTinySTL_PACKAGING_MAINTAINER_MODE)
+    option(MyTinySTL_ENABLE_IPO "Enable IPO/LTO" OFF)
+    option(MyTinySTL_WARNINGS_AS_ERRORS "Treat Warnings As Errors" OFF)
+    option(MyTinySTL_ENABLE_USER_LINKER "Enable user-selected linker" OFF)
+    option(MyTinySTL_ENABLE_SANITIZER_ADDRESS "Enable address sanitizer" OFF)
+    option(MyTinySTL_ENABLE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
+    option(MyTinySTL_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" OFF)
+    option(MyTinySTL_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
+    option(MyTinySTL_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
+    option(MyTinySTL_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
+    option(MyTinySTL_ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
+    option(MyTinySTL_ENABLE_CPPCHECK "Enable cpp-check analysis" OFF)
+    option(MyTinySTL_ENABLE_PCH "Enable precompiled headers" OFF)
+    option(MyTinySTL_ENABLE_CACHE "Enable ccache" OFF)
   else()
-    option(myproject_ENABLE_IPO "Enable IPO/LTO" ON)
-    option(myproject_WARNINGS_AS_ERRORS "Treat Warnings As Errors" ON)
-    option(myproject_ENABLE_USER_LINKER "Enable user-selected linker" OFF)
-    option(myproject_ENABLE_SANITIZER_ADDRESS "Enable address sanitizer" ${SUPPORTS_ASAN})
-    option(myproject_ENABLE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" ${SUPPORTS_UBSAN})
-    option(myproject_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
-    option(myproject_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
-    option(myproject_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
-    option(myproject_ENABLE_CLANG_TIDY "Enable clang-tidy" ON)
-    option(myproject_ENABLE_CPPCHECK "Enable cpp-check analysis" ON)
-    option(myproject_ENABLE_PCH "Enable precompiled headers" OFF)
-    option(myproject_ENABLE_CACHE "Enable ccache" ON)
+    option(MyTinySTL_ENABLE_IPO "Enable IPO/LTO" ON)
+    option(MyTinySTL_WARNINGS_AS_ERRORS "Treat Warnings As Errors" ON)
+    option(MyTinySTL_ENABLE_USER_LINKER "Enable user-selected linker" OFF)
+    option(MyTinySTL_ENABLE_SANITIZER_ADDRESS "Enable address sanitizer" ${SUPPORTS_ASAN})
+    option(MyTinySTL_ENABLE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
+    option(MyTinySTL_ENABLE_SANITIZER_UNDEFINED "Enable undefined sanitizer" ${SUPPORTS_UBSAN})
+    option(MyTinySTL_ENABLE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
+    option(MyTinySTL_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
+    option(MyTinySTL_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
+    option(MyTinySTL_ENABLE_CLANG_TIDY "Enable clang-tidy" ON)
+    option(MyTinySTL_ENABLE_CPPCHECK "Enable cpp-check analysis" ON)
+    option(MyTinySTL_ENABLE_PCH "Enable precompiled headers" OFF)
+    option(MyTinySTL_ENABLE_CACHE "Enable ccache" ON)
   endif()
 
   if(NOT PROJECT_IS_TOP_LEVEL)
     mark_as_advanced(
-      myproject_ENABLE_IPO
-      myproject_WARNINGS_AS_ERRORS
-      myproject_ENABLE_USER_LINKER
-      myproject_ENABLE_SANITIZER_ADDRESS
-      myproject_ENABLE_SANITIZER_LEAK
-      myproject_ENABLE_SANITIZER_UNDEFINED
-      myproject_ENABLE_SANITIZER_THREAD
-      myproject_ENABLE_SANITIZER_MEMORY
-      myproject_ENABLE_UNITY_BUILD
-      myproject_ENABLE_CLANG_TIDY
-      myproject_ENABLE_CPPCHECK
-      myproject_ENABLE_COVERAGE
-      myproject_ENABLE_PCH
-      myproject_ENABLE_CACHE)
+      MyTinySTL_ENABLE_IPO
+      MyTinySTL_WARNINGS_AS_ERRORS
+      MyTinySTL_ENABLE_USER_LINKER
+      MyTinySTL_ENABLE_SANITIZER_ADDRESS
+      MyTinySTL_ENABLE_SANITIZER_LEAK
+      MyTinySTL_ENABLE_SANITIZER_UNDEFINED
+      MyTinySTL_ENABLE_SANITIZER_THREAD
+      MyTinySTL_ENABLE_SANITIZER_MEMORY
+      MyTinySTL_ENABLE_UNITY_BUILD
+      MyTinySTL_ENABLE_CLANG_TIDY
+      MyTinySTL_ENABLE_CPPCHECK
+      MyTinySTL_ENABLE_COVERAGE
+      MyTinySTL_ENABLE_PCH
+      MyTinySTL_ENABLE_CACHE)
   endif()
 
-  myproject_check_libfuzzer_support(LIBFUZZER_SUPPORTED)
-  if(LIBFUZZER_SUPPORTED AND (myproject_ENABLE_SANITIZER_ADDRESS OR myproject_ENABLE_SANITIZER_THREAD OR myproject_ENABLE_SANITIZER_UNDEFINED))
+  MyTinySTL_check_libfuzzer_support(LIBFUZZER_SUPPORTED)
+  if(LIBFUZZER_SUPPORTED AND (MyTinySTL_ENABLE_SANITIZER_ADDRESS OR MyTinySTL_ENABLE_SANITIZER_THREAD OR MyTinySTL_ENABLE_SANITIZER_UNDEFINED))
     set(DEFAULT_FUZZER ON)
   else()
     set(DEFAULT_FUZZER OFF)
   endif()
 
-  option(myproject_BUILD_FUZZ_TESTS "Enable fuzz testing executable" ${DEFAULT_FUZZER})
+  option(MyTinySTL_BUILD_FUZZ_TESTS "Enable fuzz testing executable" ${DEFAULT_FUZZER})
 
 endmacro()
 
-macro(myproject_global_options)
-  if(myproject_ENABLE_IPO)
+macro(MyTinySTL_global_options)
+  if(MyTinySTL_ENABLE_IPO)
     include(cmake/InterproceduralOptimization.cmake)
-    myproject_enable_ipo()
+    MyTinySTL_enable_ipo()
   endif()
 
-  myproject_supports_sanitizers()
+  MyTinySTL_supports_sanitizers()
 
-  if(myproject_ENABLE_HARDENING AND myproject_ENABLE_GLOBAL_HARDENING)
+  if(MyTinySTL_ENABLE_HARDENING AND MyTinySTL_ENABLE_GLOBAL_HARDENING)
     include(cmake/Hardening.cmake)
     if(NOT SUPPORTS_UBSAN 
-       OR myproject_ENABLE_SANITIZER_UNDEFINED
-       OR myproject_ENABLE_SANITIZER_ADDRESS
-       OR myproject_ENABLE_SANITIZER_THREAD
-       OR myproject_ENABLE_SANITIZER_LEAK)
+       OR MyTinySTL_ENABLE_SANITIZER_UNDEFINED
+       OR MyTinySTL_ENABLE_SANITIZER_ADDRESS
+       OR MyTinySTL_ENABLE_SANITIZER_THREAD
+       OR MyTinySTL_ENABLE_SANITIZER_LEAK)
       set(ENABLE_UBSAN_MINIMAL_RUNTIME FALSE)
     else()
       set(ENABLE_UBSAN_MINIMAL_RUNTIME TRUE)
     endif()
-    message("${myproject_ENABLE_HARDENING} ${ENABLE_UBSAN_MINIMAL_RUNTIME} ${myproject_ENABLE_SANITIZER_UNDEFINED}")
-    myproject_enable_hardening(myproject_options ON ${ENABLE_UBSAN_MINIMAL_RUNTIME})
+    message("${MyTinySTL_ENABLE_HARDENING} ${ENABLE_UBSAN_MINIMAL_RUNTIME} ${MyTinySTL_ENABLE_SANITIZER_UNDEFINED}")
+    MyTinySTL_enable_hardening(MyTinySTL_options ON ${ENABLE_UBSAN_MINIMAL_RUNTIME})
   endif()
 endmacro()
 
-macro(myproject_local_options)
+macro(MyTinySTL_local_options)
   if(PROJECT_IS_TOP_LEVEL)
     include(cmake/StandardProjectSettings.cmake)
   endif()
 
-  add_library(myproject_warnings INTERFACE)
-  add_library(myproject_options INTERFACE)
+  add_library(MyTinySTL_warnings INTERFACE)
+  add_library(MyTinySTL_options INTERFACE)
 
   include(cmake/CompilerWarnings.cmake)
-  myproject_set_project_warnings(
-    myproject_warnings
-    ${myproject_WARNINGS_AS_ERRORS}
+  MyTinySTL_set_project_warnings(
+    MyTinySTL_warnings
+    ${MyTinySTL_WARNINGS_AS_ERRORS}
     ""
     ""
     ""
     "")
 
-  if(myproject_ENABLE_USER_LINKER)
+  if(MyTinySTL_ENABLE_USER_LINKER)
     include(cmake/Linker.cmake)
-    myproject_configure_linker(myproject_options)
+    MyTinySTL_configure_linker(MyTinySTL_options)
   endif()
 
   include(cmake/Sanitizers.cmake)
-  myproject_enable_sanitizers(
-    myproject_options
-    ${myproject_ENABLE_SANITIZER_ADDRESS}
-    ${myproject_ENABLE_SANITIZER_LEAK}
-    ${myproject_ENABLE_SANITIZER_UNDEFINED}
-    ${myproject_ENABLE_SANITIZER_THREAD}
-    ${myproject_ENABLE_SANITIZER_MEMORY})
+  MyTinySTL_enable_sanitizers(
+    MyTinySTL_options
+    ${MyTinySTL_ENABLE_SANITIZER_ADDRESS}
+    ${MyTinySTL_ENABLE_SANITIZER_LEAK}
+    ${MyTinySTL_ENABLE_SANITIZER_UNDEFINED}
+    ${MyTinySTL_ENABLE_SANITIZER_THREAD}
+    ${MyTinySTL_ENABLE_SANITIZER_MEMORY})
 
-  set_target_properties(myproject_options PROPERTIES UNITY_BUILD ${myproject_ENABLE_UNITY_BUILD})
+  set_target_properties(MyTinySTL_options PROPERTIES UNITY_BUILD ${MyTinySTL_ENABLE_UNITY_BUILD})
 
-  if(myproject_ENABLE_PCH)
+  if(MyTinySTL_ENABLE_PCH)
     target_precompile_headers(
-      myproject_options
+      MyTinySTL_options
       INTERFACE
       <vector>
       <string>
       <utility>)
   endif()
 
-  if(myproject_ENABLE_CACHE)
+  if(MyTinySTL_ENABLE_CACHE)
     include(cmake/Cache.cmake)
-    myproject_enable_cache()
+    MyTinySTL_enable_cache()
   endif()
 
   include(cmake/StaticAnalyzers.cmake)
-  if(myproject_ENABLE_CLANG_TIDY)
-    myproject_enable_clang_tidy(myproject_options ${myproject_WARNINGS_AS_ERRORS})
+  if(MyTinySTL_ENABLE_CLANG_TIDY)
+    MyTinySTL_enable_clang_tidy(MyTinySTL_options ${MyTinySTL_WARNINGS_AS_ERRORS})
   endif()
 
-  if(myproject_ENABLE_CPPCHECK)
-    myproject_enable_cppcheck(${myproject_WARNINGS_AS_ERRORS} "" # override cppcheck options
+  if(MyTinySTL_ENABLE_CPPCHECK)
+    MyTinySTL_enable_cppcheck(${MyTinySTL_WARNINGS_AS_ERRORS} "" # override cppcheck options
     )
   endif()
 
-  if(myproject_ENABLE_COVERAGE)
+  if(MyTinySTL_ENABLE_COVERAGE)
     include(cmake/Tests.cmake)
-    myproject_enable_coverage(myproject_options)
+    MyTinySTL_enable_coverage(MyTinySTL_options)
   endif()
 
-  if(myproject_WARNINGS_AS_ERRORS)
+  if(MyTinySTL_WARNINGS_AS_ERRORS)
     check_cxx_compiler_flag("-Wl,--fatal-warnings" LINKER_FATAL_WARNINGS)
     if(LINKER_FATAL_WARNINGS)
       # This is not working consistently, so disabling for now
-      # target_link_options(myproject_options INTERFACE -Wl,--fatal-warnings)
+      # target_link_options(MyTinySTL_options INTERFACE -Wl,--fatal-warnings)
     endif()
   endif()
 
-  if(myproject_ENABLE_HARDENING AND NOT myproject_ENABLE_GLOBAL_HARDENING)
+  if(MyTinySTL_ENABLE_HARDENING AND NOT MyTinySTL_ENABLE_GLOBAL_HARDENING)
     include(cmake/Hardening.cmake)
     if(NOT SUPPORTS_UBSAN 
-       OR myproject_ENABLE_SANITIZER_UNDEFINED
-       OR myproject_ENABLE_SANITIZER_ADDRESS
-       OR myproject_ENABLE_SANITIZER_THREAD
-       OR myproject_ENABLE_SANITIZER_LEAK)
+       OR MyTinySTL_ENABLE_SANITIZER_UNDEFINED
+       OR MyTinySTL_ENABLE_SANITIZER_ADDRESS
+       OR MyTinySTL_ENABLE_SANITIZER_THREAD
+       OR MyTinySTL_ENABLE_SANITIZER_LEAK)
       set(ENABLE_UBSAN_MINIMAL_RUNTIME FALSE)
     else()
       set(ENABLE_UBSAN_MINIMAL_RUNTIME TRUE)
     endif()
-    myproject_enable_hardening(myproject_options OFF ${ENABLE_UBSAN_MINIMAL_RUNTIME})
+    MyTinySTL_enable_hardening(MyTinySTL_options OFF ${ENABLE_UBSAN_MINIMAL_RUNTIME})
   endif()
 
 endmacro()
